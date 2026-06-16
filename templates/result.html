@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Preview</title>
+</head>
+<body>
+
+    <h1>CSV Data Preview</h1>
+
+    {{ table | safe }}
+    <h2>Select Chart Options</h2>
+
+    <form action="/chart" method="POST">
+
+        <label>X-Axis:</label>
+
+        <select name="x_col">
+            {% for col in columns %}
+                <option value="{{ col }}">{{ col }}</option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Y-Axis:</label>
+
+        <select name="y_col">
+            {% for col in columns %}
+                <option value="{{ col }}">{{ col }}</option>
+            {% endfor %}
+        </select>
+        <br><br>
+
+        <label>Chart Type:</label>
+
+        <select name="chart_type">
+            <option value="bar">Bar</option>
+            <option value="line">Line</option>
+            <option value="pie">Pie</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+            Generate Chart
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/">Upload Another CSV</a>
+
+</body>
+</html>
